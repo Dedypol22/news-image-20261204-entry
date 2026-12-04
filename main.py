@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Entry program for make.fun news-image-20261204.
 
-Friday 4 December 2026: 29 sourced stories, all 6 continents —
-Papua 62 killed, Kyiv mourns 13, Bitcoin $51,835, US jobs due, Italy strike.
+Friday 4 December 2026: 31 sourced stories, all 6 continents —
+Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim.
 
 Stdlib only, no network. Copies the bundled entry.png (rendered at build
 time by render.py with Pillow) to /output/entry.png. The source image is
