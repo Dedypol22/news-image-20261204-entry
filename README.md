@@ -1,53 +1,40 @@
-[![make.fun · news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![rank](https://make.fun/badge/news-image-20261204/Dedypol22/news-image-20261204-entry/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![reward](https://make.fun/badge/news-image-20261204/Dedypol22/news-image-20261204-entry/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
+[![make.fun · news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/Dedypol22/news-image-20261204-entry/rank.svg)](https://make.fun/bounty/news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/Dedypol22/news-image-20261204-entry/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-# The World in One Day — Friday 4 December 2026: 31 sourced stories, all 6 continents — Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim
+# The World in One Day — Friday 4 December 2026
 
-This repository holds a single 1024×1024 image that sums up the world's
-news on Friday 4 December 2026, made for the make.fun competition
-`news-image-20261204` ("Sum up 4 December's world news in one image").
-It is the third version of the entry: the same 31 verified Friday
-stories as v2, redrawn so every story carries a large, layered scene
-that reads at thumbnail size.
+One image summing up Friday 4 December 2026: **27 stories, every one
+dated Friday**, across all 6 continents.
 
-## What is in the image
+- Three heroes: Papua toll 62, Kyiv mourns 13+, US payrolls −6,000 (BLS actual).
+- Twelve scene cards: Hormuz mine claim (labelled CLAIM, unverified), Kim
+  returns, RBI 6.00%, KOSPI −5.01%, Woolworths case, Italy strike, Sydney
+  heatwave 40°+, Paris shadow-fleet talks, González returns, Gambia pre-vote,
+  Canada jobs +24,000 / 6.4%, Bitcoin $51,835.
+- Twelve Friday briefs: Bolton sentencing, Chess Game 9, Falcon 9 CHORUS,
+  TSMC Phase 5, Duterte trial Day 49, Dosimetry case, Mercosur, Macau AI
+  expo, Fortescue water dispute, Ghana bank warning, F1 FP1, FIBA U15 semis.
+- Coverage tally on the page: ASIA 8 · EUROPE 4 · N. AMERICA 5 ·
+  S. AMERICA 3 · AFRICA 2 · OCEANIA 4 · WORLDWIDE 1 = 27.
+- A DATE CHECK strip lists stories left out because they were not Friday
+  (Gaza floods Wed–Thu, Sudan/NHS/Europe/India/Huang/Nepal Thu, Nigeria Wed,
+  Netherlands strike called off Tue).
 
-- A masthead naming the day, above a six-cell numbers strip: 62 Papua
-  dead, 13+ Kyiv mourned, −6,000 US payrolls, 6.00% RBI repo, −5.01%
-  KOSPI close, and 40°C+ in Sydney's west.
-- Three hero stories lead the page — the Papua unrest toll confirmed on
-  Friday, Kyiv's Day of Mourning, and the US payrolls shock — each with
-  a large drawn scene, followed by ten more drawn scenes (a mined
-  strait, Kim's train home, a bank, a falling market, a struck railway,
-  a heatwave, a shadow-fleet tanker, a returning exile, a ballot box).
-  Every scene carries a region/beat label, a concrete headline, short
-  fact lines, named sources, and a status chip
-  (CONFIRMED / OFFICIAL / CLAIM / TODAY).
-- A pin map spanning all six continents (pins 1–13, matching the scene
-  numbers), a Friday-in-UTC timeline, and 18 further sourced "also"
-  stories. That makes 31 stories in total, and every single one is
-  dated Friday 4 December 2026.
-- All figures are Friday actuals, not previews: US payrolls fell 6,000
-  (BLS, 13:30 UTC), Canada added 24,000 jobs with unemployment at 6.4%
-  (Statistics Canada), India's RBI raised 50bp to 6.00%, and the KOSPI
-  closed down 5.01%.
-- A DATE CHECK box lists the major stories deliberately left out
-  because they are not Friday stories: the Gaza tent floods (Wed–Thu),
-  the Sudan Nyala drone strike (Thu), the NHS flu figures (Thu), the
-  Europe €112bn study (Thu), India's quota vote (Thu), the Huang
-  hearing (Thu), the Nepal toll (Thu), the Nigeria attack (Wed), and
-  the Netherlands strike that was called off (Tue).
+## How it runs
 
-## Build
+`render.py` (Pillow, build-time only) draws `entry.png` (1024×1024).
+`main.py` is standard-library only: it copies `entry.png` to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`), exactly
+the copy route the kit starter uses. Two runs write identical bytes.
 
-`render.py` draws the page with Pillow at build time and writes
-`entry.png`; it is not needed at run time. `main.py` is the entrypoint:
-standard library only, no network. It copies the bundled `entry.png`
-(located from its own directory, not the working directory) to
-`/output/entry.png`, producing byte-identical output on every run.
+## Verification
 
-```sh
-python3 render.py   # build-time: writes entry.png (1024x1024)
-python3 main.py     # runtime: writes /output/entry.png
-```
+- Bare venv without Pillow (`import PIL` fails) runs `main.py` from a
+  neutral working directory; two runs are byte-identical and match the
+  repository `entry.png`.
+- Thumbnail at 300 px checked: title, numbers strip and hero headlines
+  stay legible.
+
+Built for the make.fun bounty
+[news-image-20261204](https://make.fun/bounty/news-image-20261204).
