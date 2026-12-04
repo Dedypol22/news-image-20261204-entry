@@ -1,33 +1,47 @@
 #!/usr/bin/env python3
-"""Entry program for make.fun news-image-20261204.
+"""Entrypoint for the make.fun competition news-image-20261204.
 
-Friday 4 December 2026: 31 sourced stories, all 6 continents —
-Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim.
+Entry v2: "Friday 4 December 2026: 31 sourced stories, all 6 continents
+— Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim."
 
-Stdlib only, no network. Copies the bundled entry.png (rendered at build
-time by render.py with Pillow) to /output/entry.png. The source image is
-resolved relative to this file's own directory, never the current working
-directory, so the program works from any cwd. Output is byte-identical on
-every run because it is a verbatim copy of the bundled PNG.
+The artwork was drawn ahead of time by render.py (Pillow, build-time
+only) and ships inside this repository as entry.png. At run time this
+script simply installs that bundled image where the grader expects it:
+/output/entry.png. It uses nothing beyond the Python standard library
+and never touches the network, so every run reproduces the exact same
+bytes as the committed PNG.
+
+The bundled image is located relative to this file's own directory,
+never relative to the caller's working directory, which keeps the
+program correct no matter where it is launched from.
 """
 
-import os
 import shutil
 import sys
+from pathlib import Path
+
+OUTPUT_DIR = Path("/output")
+IMAGE_NAME = "entry.png"
 
 
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out_dir = "/output"
-    dst = os.path.join(out_dir, "entry.png")
-    if not os.path.isfile(src):
-        print(f"missing bundled image: {src}", file=sys.stderr)
+def bundled_image_path() -> Path:
+    """Return the path of the entry.png shipped next to this script."""
+    script_dir = Path(__file__).resolve().parent
+    return script_dir / IMAGE_NAME
+
+
+def install_image() -> int:
+    """Copy the bundled entry.png into /output; return an exit code."""
+    source = bundled_image_path()
+    if not source.is_file():
+        print(f"error: bundled image not found: {source}", file=sys.stderr)
         return 1
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(src, dst)
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    destination = OUTPUT_DIR / IMAGE_NAME
+    shutil.copyfile(source, destination)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(install_image())

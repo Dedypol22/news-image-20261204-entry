@@ -4,24 +4,44 @@
 
 # Friday 4 December 2026: 31 sourced stories, all 6 continents — Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim
 
-One 1024×1024 image summing up world news on Friday 4 December 2026 for the
-make.fun competition `news-image-20261204` ("Sum up 4 December's world news
-in one image").
+This repository holds a single 1024×1024 image that sums up the world's
+news on Friday 4 December 2026, made for the make.fun competition
+`news-image-20261204` ("Sum up 4 December's world news in one image").
+It is the second version of the entry, rebuilt around Friday's confirmed
+figures rather than previews.
 
 ## What is in the image
 
-- Masthead naming the day, a numbers strip (62 Papua dead, 13+ Kyiv mourned, −6,000 US payrolls, 6.00% RBI repo, −5.01% KOSPI close, 40°C+ Sydney west).
-- Three hero stories (Papua toll confirmed Friday, Kyiv Day of Mourning, US payrolls shock) plus 10 more drawn scenes, each with region/beat label, concrete headline, fact lines, named sources and a status chip (CONFIRMED / OFFICIAL / CLAIM / TODAY).
-- A 6-continent pin map (pins 1–13), a Friday-in-UTC timeline, and 18 further sourced "also" stories — 31 in total, every one dated Friday 4 December 2026.
-- All figures are Friday actuals, not previews: US payrolls −6,000 (BLS 13:30 UTC), Canada jobs +24,000 with unemployment 6.4% (Statistics Canada), RBI +50bp to 6.00%, KOSPI −5.01% close.
-- An explicit DATE CHECK box listing major stories deliberately left out because they are not Friday stories (Gaza tent floods Wed–Thu, Sudan Nyala drone Thu, NHS flu figures Thu, Europe €112bn study Thu, India quota vote Thu, Huang hearing Thu, Nepal toll Thu, Nigeria attack Wed, Netherlands strike called off Tue).
+- A masthead naming the day, above a six-cell numbers strip: 62 Papua
+  dead, 13+ Kyiv mourned, −6,000 US payrolls, 6.00% RBI repo, −5.01%
+  KOSPI close, and 40°C+ in Sydney's west.
+- Three hero stories lead the page — the Papua unrest toll confirmed on
+  Friday, Kyiv's Day of Mourning, and the US payrolls shock — followed
+  by ten more drawn scenes. Every scene carries a region/beat label, a
+  concrete headline, short fact lines, named sources, and a status chip
+  (CONFIRMED / OFFICIAL / CLAIM / TODAY).
+- A pin map spanning all six continents (pins 1–13, matching the scene
+  numbers), a Friday-in-UTC timeline, and 18 further sourced "also"
+  stories. That makes 31 stories in total, and every single one is
+  dated Friday 4 December 2026.
+- All figures are Friday actuals, not previews: US payrolls fell 6,000
+  (BLS, 13:30 UTC), Canada added 24,000 jobs with unemployment at 6.4%
+  (Statistics Canada), India's RBI raised 50bp to 6.00%, and the KOSPI
+  closed down 5.01%.
+- A DATE CHECK box lists the major stories deliberately left out
+  because they are not Friday stories: the Gaza tent floods (Wed–Thu),
+  the Sudan Nyala drone strike (Thu), the NHS flu figures (Thu), the
+  Europe €112bn study (Thu), India's quota vote (Thu), the Huang
+  hearing (Thu), the Nepal toll (Thu), the Nigeria attack (Wed), and
+  the Netherlands strike that was called off (Tue).
 
 ## Build
 
-`render.py` (Pillow, build-time only) draws the image and writes
-`entry.png`. `main.py` is stdlib-only: it copies the bundled `entry.png`
-(resolved from its own directory, not the cwd) to `/output/entry.png`,
-byte-identical on every run, with no network access.
+`render.py` draws the page with Pillow at build time and writes
+`entry.png`; it is not needed at run time. `main.py` is the entrypoint:
+standard library only, no network. It copies the bundled `entry.png`
+(located from its own directory, not the working directory) to
+`/output/entry.png`, producing byte-identical output on every run.
 
 ```sh
 python3 render.py   # build-time: writes entry.png (1024x1024)
