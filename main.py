@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Entrypoint for the make.fun competition news-image-20261204.
 
-Entry v2: "Friday 4 December 2026: 31 sourced stories, all 6 continents
-— Papua toll 62, Kyiv mourns, US payrolls fall 6,000, Hormuz mine claim."
+Entry v3: "The World in One Day — Friday 4 December 2026: 31 sourced
+stories, all 6 continents — Papua toll 62, Kyiv mourns, US payrolls
+fall 6,000, Hormuz mine claim."
 
 The artwork was drawn ahead of time by render.py (Pillow, build-time
-only) and ships inside this repository as entry.png. At run time this
+only) and ships inside this repository as entry.png. Version 3 keeps
+the 31-story front page of v2 and redraws every story as a large,
+layered scene so the page reads as pictures first. At run time this
 script simply installs that bundled image where the grader expects it:
 /output/entry.png. It uses nothing beyond the Python standard library
 and never touches the network, so every run reproduces the exact same
